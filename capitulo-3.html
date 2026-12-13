@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4eddf"><title>Un motivo para celebrar · Lo bonito de coincidir</title>
+<style>
+:root{
+ --paper:#f4eddf; --paper2:#e9ddc8; --ink:#493d31; --muted:#82715e;
+ --line:#d6c5aa; --accent:#9a7650; --white:#fffaf1;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#ded2bd;color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.65}
+.wrap{max-width:760px;margin:28px auto;padding:18px}
+.sheet{position:relative;background:var(--paper);padding:clamp(24px,6vw,58px);border:1px solid #d5c5aa;box-shadow:0 12px 35px #4c3b251c}
+.sheet:before{content:"";position:absolute;inset:10px;border:1px solid #dfd1bb;pointer-events:none}
+.topline{font:11px/1.4 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);text-align:center}
+h1,h2{font-weight:normal;line-height:1.15;text-align:center}
+h1{font-size:clamp(38px,8vw,62px);font-style:italic;margin:22px 0 10px}
+h2{font-size:clamp(27px,6vw,38px);font-style:italic;margin:14px 0}
+.subtitle{text-align:center;color:var(--muted);font-style:italic;margin:0 auto 25px;max-width:480px}
+.rule{height:1px;background:var(--line);margin:28px auto;max-width:150px}
+.eyebrow{text-align:center;text-transform:uppercase;letter-spacing:.16em;font:11px Arial,sans-serif;color:var(--muted)}
+p{font-size:17px}
+.center{text-align:center}
+.note{background:#eee3d1;border:1px solid var(--line);padding:20px 22px;margin:24px 0;font-style:italic}
+.photo{width:100%;max-height:300px;object-fit:cover;display:block;filter:sepia(.17) saturate(.75);border:8px solid var(--white);box-shadow:0 4px 14px #59452b20;margin:24px auto}
+button,.button{display:inline-block;background:var(--ink);color:var(--paper);border:0;padding:12px 20px;font:13px Arial,sans-serif;letter-spacing:.06em;text-decoration:none;cursor:pointer}
+button:hover,.button:hover{background:var(--accent)}
+.actions{text-align:center;margin:28px 0}
+input{font:16px Georgia;padding:12px;border:1px solid var(--line);background:var(--white);color:var(--ink);width:100%;max-width:360px}
+.feedback{min-height:28px;color:var(--accent);font-style:italic;margin-top:12px}
+.choices{display:grid;gap:10px;max-width:430px;margin:20px auto}
+.choice{background:#f9f3e9;border:1px solid var(--line);padding:12px;text-align:left;color:var(--ink);font:15px Georgia}
+.choice:hover{background:#e9ddc8}
+.wordtiles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.tile{background:#fff9ef;border:1px solid var(--line);padding:8px 12px;font-style:italic}
+.footer{text-align:center;font:11px Arial,sans-serif;letter-spacing:.12em;color:var(--muted);margin-top:36px}
+.small{font:12px Arial,sans-serif;color:var(--muted)}
+a{color:var(--accent)}
+@media(max-width:520px){.wrap{padding:8px;margin:8px auto}.sheet{padding:28px 22px}.sheet:before{inset:7px}p{font-size:16px}}
+</style></head><body><main class="wrap"><article class="sheet">
+<div class="topline">Un pequeño recorrido para Ari · Diciembre 2026</div>
+<div class="rule"></div><div class="eyebrow">15 DE DICIEMBRE · DÍA 3</div><h1>Un motivo para celebrar</h1>
+<p class="subtitle">«Lo pequeño también puede guardar un gran significado».</p><div class="rule"></div>
+
+<p>El tiempo pasa, cambian las rutinas y no siempre conversamos con la misma frecuencia. Aun así, hay momentos que uno recuerda con cariño, sin pedirles que sean algo distinto de lo que fueron.</p>
+<p>Por eso, este pequeño recorrido no busca volver atrás ni ponerle nombre a lo que cada quien siente. Es simplemente una manera de agradecer una coincidencia y desearte algo bonito en una fecha especial.</p>
+<div class="note center">«No todos los regalos tienen que ser grandes. A veces basta con que estén hechos pensando en alguien».</div>
+<p class="center"><strong>Última pista</strong></p>
+<p class="center">Piensa en aquello que puede hacer valioso un objeto pequeño, una carta o un recuerdo. No se mide por su tamaño ni por su precio.</p>
+<div class="center"><input id="answer" type="text" placeholder="¿Qué hace especial a un detalle?" aria-label="Respuesta de la última pista"></div>
+<div class="actions"><button onclick="unlock()">Descubrir el mensaje final</button></div>
+<p id="feedback" class="feedback center" aria-live="polite"></p>
+<section id="final" hidden>
+<div class="rule"></div><div class="eyebrow">Una última carta</div>
+<h2>Para tu día especial, Ari</h2>
+<p>Me alegra haber coincidido contigo y haber compartido aquellas conversaciones espontáneas y pequeños momentos en la Iglesia. Los recuerdo con cariño.</p>
+<p>Que Dios acompañe tus pasos, ilumine tus proyectos y te regale muchas razones para sonreír. Que este nuevo año de vida venga lleno de aprendizajes, personas buenas y oportunidades bonitas.</p>
+<div class="note center">¡Feliz cumpleaños adelantado, Ari!<br>Con aprecio.</div>
+<p class="center">Mañana llega el día de celebrar. Y también hay un pequeño detalle esperándote.</p>
+</section>
+<script>
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();}
+function unlock(){
+ const v=norm(document.getElementById('answer').value);
+ const f=document.getElementById('feedback');
+ if(['el significado','significado','el cariño','carino','el cariño con que se da'].includes(v)){
+  f.textContent='Exactamente. Lo que importa es el significado.';
+  document.getElementById('final').hidden=false;
+ }else{f.textContent='Pista: piensa en lo que hay detrás del detalle, no en el objeto mismo.';}
+}
+</script>
+
+
+<div class="footer">LO BONITO DE COINCIDIR · HECHO CON CARIÑO</div>
+</article></main></body></html>
